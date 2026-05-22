@@ -42,9 +42,22 @@
             </div>
         </div>
 
-        <!-- Footer Image (right side) -->
+        <!-- Footer Social Icons (right side) -->
         <div class="footer-img-col">
-            <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/images/footer-logo-img.png" alt="Footer Brand" class="footer-brand-img">
+            <div class="footer-social-links">
+                <a href="https://www.linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="https://www.instagram.com" target="_blank" class="social-link" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com" target="_blank" class="social-link" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://www.youtube.com" target="_blank" class="social-link" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+            </div>
         </div>
     </div>
 

@@ -2,69 +2,125 @@
 $page_title   = 'Contact – TradeFirm';
 $current_page = 'contact';
 $base_path    = '';
-include '../includes/header.php';
-include '../includes/navbar.php';
+include __DIR__ . '/../includes/header.php';
+include __DIR__ . '/../includes/navbar.php';
 ?>
 
-<section style="background:#000;padding:160px 40px 80px;min-height:100vh;">
-    <div style="max-width:800px;margin:0 auto;">
-        <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:17px;color:#598aec;margin-bottom:12px;text-transform:uppercase;">Contact</p>
-        <h1 style="font-family:'Oswald',sans-serif;font-weight:600;font-size:50px;color:#fff;margin-bottom:40px;">GET IN TOUCH</h1>
+<?php
+$sent = false;
+$error = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name    = htmlspecialchars(trim($_POST['fullname'] ?? ''));
+    $email   = htmlspecialchars(trim($_POST['email'] ?? ''));
+    $phone   = htmlspecialchars(trim($_POST['phone'] ?? ''));
+    $subject = htmlspecialchars(trim($_POST['subject'] ?? ''));
+    $message = htmlspecialchars(trim($_POST['message'] ?? ''));
+    if ($name && $email && $message && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        /* In production: send email via mail() or SMTP library */
+        $sent = true;
+    } else {
+        $error = 'Please fill in all fields with a valid email address.';
+    }
+}
+?>
 
-        <?php
-        $sent = false;
-        $error = '';
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $name    = htmlspecialchars(trim($_POST['name'] ?? ''));
-            $email   = htmlspecialchars(trim($_POST['email'] ?? ''));
-            $message = htmlspecialchars(trim($_POST['message'] ?? ''));
-            if ($name && $email && $message && filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                /* In production: send email via mail() or SMTP library */
-                $sent = true;
-            } else {
-                $error = 'Please fill in all fields with a valid email address.';
-            }
-        }
-        ?>
+<section class="contact-section">
+    <div class="contact-container">
+        
+        <!-- Header -->
+        <div class="contact-header">
+            <h1 class="contact-title">GET IN TOUCH</h1>
+            <p class="contact-subtitle">Let's talk about your project and bring your ideas to life.</p>
+        </div>
 
-        <?php if ($sent): ?>
-            <div style="background:#0751e2;color:#fff;padding:20px 24px;font-family:'Inter',sans-serif;font-size:16px;margin-bottom:30px;">
-                Thank you! Your message has been received.
-            </div>
-        <?php elseif ($error): ?>
-            <div style="background:#c0392b;color:#fff;padding:20px 24px;font-family:'Inter',sans-serif;font-size:16px;margin-bottom:30px;">
-                <?php echo $error; ?>
-            </div>
-        <?php endif; ?>
+        <!-- Banner Image -->
+        <div class="contact-banner-wrap">
+            <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/images/contactus.png" alt="Contact Us" class="contact-banner-img">
+        </div>
 
-        <form method="POST" action="" style="display:flex;flex-direction:column;gap:20px;">
-            <div>
-                <label style="font-family:'Inter',sans-serif;font-weight:500;font-size:14px;color:rgba(255,255,255,0.7);display:block;margin-bottom:8px;">Full Name</label>
-                <input type="text" name="name" required placeholder="John Doe"
-                    style="width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;padding:14px 16px;font-family:'Inter',sans-serif;font-size:16px;outline:none;">
+        <!-- Content Row (Info + Form) -->
+        <div class="contact-content-grid">
+            
+            <!-- Left Column: Info -->
+            <div class="contact-info-col">
+                <div class="contact-info-item">
+                    <span class="info-label">CALL US</span>
+                    <a href="tel:+2210685689696" class="info-value">[ + 221] 0685689696</a>
+                </div>
+                <div class="contact-info-item">
+                    <span class="info-label">ADDRESS</span>
+                    <address class="info-value">123 Main Street, Suite 400, Cityville, ST 12345</address>
+                </div>
             </div>
-            <div>
-                <label style="font-family:'Inter',sans-serif;font-weight:500;font-size:14px;color:rgba(255,255,255,0.7);display:block;margin-bottom:8px;">Email Address</label>
-                <input type="email" name="email" required placeholder="john@example.com"
-                    style="width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;padding:14px 16px;font-family:'Inter',sans-serif;font-size:16px;outline:none;">
+
+            <!-- Right Column: Form -->
+            <div class="contact-form-col">
+                <?php if ($sent): ?>
+                    <div class="contact-alert success">
+                        Thank you! Your message has been received.
+                    </div>
+                <?php elseif ($error): ?>
+                    <div class="contact-alert error">
+                        <?php echo $error; ?>
+                    </div>
+                <?php endif; ?>
+
+                <form method="POST" action="" class="contact-form-form">
+                    <div class="form-row">
+                        <!-- Full Name -->
+                        <div class="form-group half">
+                            <label class="form-label">FULL NAME</label>
+                            <input type="text" name="fullname" required placeholder="Alex Anderson" class="form-input" />
+                            <div class="input-line"></div>
+                        </div>
+                        <!-- Email -->
+                        <div class="form-group half">
+                            <label class="form-label">EMAIL ADDRESS</label>
+                            <input type="email" name="email" required placeholder="Your email address" class="form-input" />
+                            <div class="input-line"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <!-- Phone -->
+                        <div class="form-group half">
+                            <label class="form-label">PHONE NUMBER</label>
+                            <input type="tel" name="phone" required placeholder="Your number" class="form-input" />
+                            <div class="input-line"></div>
+                        </div>
+                        <!-- Subject -->
+                        <div class="form-group half">
+                            <label class="form-label">SUBJECT</label>
+                            <select name="subject" required class="form-select">
+                                <option value="" disabled selected>Select one</option>
+                                <option value="General Inquiry">General Inquiry</option>
+                                <option value="Project Quote">Project Quote</option>
+                                <option value="Support">Support</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <div class="input-line"></div>
+                        </div>
+                    </div>
+
+                    <!-- Message -->
+                    <div class="form-group full">
+                        <label class="form-label">MESSAGE</label>
+                        <textarea name="message" required placeholder="Write your message here" rows="4" class="form-textarea"></textarea>
+                        <div class="input-line"></div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-contact-submit-new">
+                        <span class="btn-text">Submit</span>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M7 17L17 7M17 7H8M17 7V16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </form>
             </div>
-            <div>
-                <label style="font-family:'Inter',sans-serif;font-weight:500;font-size:14px;color:rgba(255,255,255,0.7);display:block;margin-bottom:8px;">Message</label>
-                <textarea name="message" required rows="6" placeholder="How can we help you?"
-                    style="width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;padding:14px 16px;font-family:'Inter',sans-serif;font-size:16px;outline:none;resize:vertical;"></textarea>
-            </div>
-            <div>
-                <button type="submit"
-                    style="background:#0751e2;color:#fff;border:none;padding:14px 40px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;font-size:17px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:background 0.2s;"
-                    onmouseover="this.style.background='#0641c0'" onmouseout="this.style.background='#0751e2'">
-                    Send Message
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-            </div>
-        </form>
+            
+        </div>
     </div>
 </section>
 
-<?php include '../includes/footer.php'; ?>
+<?php include __DIR__ . '/../includes/footer.php'; ?>

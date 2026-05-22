@@ -172,7 +172,7 @@ include 'includes/navbar.php';
         <!-- Content -->
         <div class="careers-content" data-aos="fade-right">
             <p class="careers-label" style="margin-bottom: 0px;">CAREERS</p>
-            <h2 class="careers-title">WORK WITH EXCEPTIONAL TALENT</h2>
+            <h2 class="careers-title">WORK WITH <br>EXCEPTIONAL TALENT</h2>
             <p class="careers-desc">
                 Here, you'll be energized by the people around you. Investment professionals,
                 engineers and quantitative researchers come together to learn from each other and
