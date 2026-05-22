@@ -608,7 +608,7 @@
     height: 723.67px;
     background: #FFFFFF;
     border-radius: 50%;
-    filter: blur(402px); /* Matches Figma Layer blur */
+    filter: blur(280px); /* Matches Figma Layer blur */
     pointer-events: none;
     z-index: 1;
 }
