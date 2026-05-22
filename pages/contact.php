@@ -1,7 +1,7 @@
 <?php
 $page_title   = 'Contact – TradeFirm';
 $current_page = 'contact';
-$base_path    = '../';
+$base_path    = '';
 include '../includes/header.php';
 include '../includes/navbar.php';
 ?>

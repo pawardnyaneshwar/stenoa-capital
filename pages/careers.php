@@ -1,7 +1,7 @@
 <?php
 $page_title   = 'Careers – TradeFirm';
 $current_page = 'careers';
-$base_path    = '../';
+$base_path    = '';
 include '../includes/header.php';
 include '../includes/navbar.php';
 ?>
@@ -35,7 +35,7 @@ include '../includes/navbar.php';
 
 <!-- Careers Image -->
 <section class="section-fullimg">
-    <img src="../assets/images/careers-img.png" alt="Careers at TradeFirm" loading="lazy">
+    <img src="assets/images/careers-img.png" alt="Careers at TradeFirm" loading="lazy">
 </section>
 
 <!-- Careers Info -->

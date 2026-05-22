@@ -19,11 +19,11 @@
             <div class="footer-links-col">
                 <h5 class="footer-col-title">Quick links</h5>
                 <ul class="footer-link-list">
-                    <li><a href="<?php echo isset($base_path) ? $base_path : ''; ?>index.php">Home</a></li>
-                    <li><a href="<?php echo isset($base_path) ? $base_path : ''; ?>pages/about.php">About us</a></li>
+                    <li><a href="<?php echo isset($base_path) ? $base_path : ''; ?>./">Home</a></li>
+                    <li><a href="<?php echo isset($base_path) ? $base_path : ''; ?>about-us">About us</a></li>
                     <li><a href="#">Services</a></li>
                     <li><a href="#">Projects</a></li>
-                    <li><a href="<?php echo isset($base_path) ? $base_path : ''; ?>pages/contact.php">Contact us</a></li>
+                    <li><a href="<?php echo isset($base_path) ? $base_path : ''; ?>contact-us">Contact us</a></li>
                     <li><a href="#">Blogs</a></li>
                 </ul>
             </div>

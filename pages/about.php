@@ -1,7 +1,7 @@
 <?php
 $page_title   = 'About Us – TradeFirm';
 $current_page = 'about';
-$base_path    = '../';
+$base_path    = '';
 include '../includes/header.php';
 include '../includes/navbar.php';
 ?>
@@ -35,7 +35,7 @@ include '../includes/navbar.php';
                 tech, and trading come together to solve the industry's greatest challenges.
                 <span> We believe that collaboration fuels innovation.</span>
             </p>
-            <a href="../index.php" class="btn-more">
+            <a href="./" class="btn-more">
                 Back to Home
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                     <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -43,7 +43,7 @@ include '../includes/navbar.php';
             </a>
         </div>
         <div class="about-img-wrap" data-aos="fade-left">
-            <img src="../assets/images/about-img.png" alt="About Us Team">
+            <img src="assets/images/about-img.png" alt="About Us Team">
         </div>
     </div>
 </section>

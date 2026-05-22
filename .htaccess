@@ -1,0 +1,40 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# 1. External redirects (for SEO): redirect direct .php access to clean URLs
+# Redirect /index.php to /
+RewriteCond %{THE_REQUEST} \s/index\.php [NC]
+RewriteRule ^index\.php$ ./ [R=301,L,NE]
+
+# Redirect /pages/about.php to /about-us
+RewriteCond %{THE_REQUEST} \s/pages/about\.php [NC]
+RewriteRule ^pages/about\.php$ about-us [R=301,L,NE]
+
+# Redirect /pages/contact.php to /contact-us
+RewriteCond %{THE_REQUEST} \s/pages/contact\.php [NC]
+RewriteRule ^pages/contact\.php$ contact-us [R=301,L,NE]
+
+# Redirect /pages/careers.php to /careers
+RewriteCond %{THE_REQUEST} \s/pages/careers\.php [NC]
+RewriteRule ^pages/careers\.php$ careers [R=301,L,NE]
+
+
+# 2. Internal rewrites: map clean URLs to original PHP files
+# Map /about-us to pages/about.php
+RewriteRule ^about-us$ pages/about.php [L,NC]
+
+# Map /contact-us to pages/contact.php
+RewriteRule ^contact-us$ pages/contact.php [L,NC]
+
+# Map /careers to pages/careers.php
+RewriteRule ^careers$ pages/careers.php [L,NC]
+
+# Map /home to index.php
+RewriteRule ^home$ index.php [L,NC]
+
+# Optionally rewrite general files without extensions
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^/]+)$ $1.php [L]
+</IfModule>

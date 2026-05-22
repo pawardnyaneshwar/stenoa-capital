@@ -42,7 +42,7 @@ include 'includes/navbar.php';
                 in the world by consistently creating long-term value through disciplined research, strategic
                 <span>decision-making, and innovative financial thinking.</span>
             </p>
-            <a href="pages/about.php" class="btn-more">
+            <a href="about-us" class="btn-more">
                 More about us
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                     <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -179,13 +179,13 @@ include 'includes/navbar.php';
                 quickly build extraordinary careers.
             </p>
             <div class="careers-btns">
-                <a href="pages/careers.php" class="btn-students">
+                <a href="careers" class="btn-students">
                     Students &amp; Graduates
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                         <path d="M7 17L17 7M17 7H7M17 7V17" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </a>
-                <a href="pages/careers.php" class="btn-professionals">
+                <a href="careers" class="btn-professionals">
                     Experienced Professionals
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                         <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
