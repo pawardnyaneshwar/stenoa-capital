@@ -1,5 +1,5 @@
 <?php
-$page_title   = 'TradeFirm – Where Collaboration Fuels Innovation';
+$page_title   = 'Stenoa-Capital | TradeFirm – Where Collaboration Fuels Innovation';
 $current_page = 'home';
 $base_path    = '';
 include 'includes/header.php';
