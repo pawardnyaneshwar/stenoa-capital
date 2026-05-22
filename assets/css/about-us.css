@@ -1,0 +1,744 @@
+/* ================================================================
+   Google Fonts
+   ================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+/* ================================================================
+   Design Tokens
+   ================================================================ */
+:root {
+    --au-green:      #78a747;
+    --au-green-text: #77ab40;
+    --au-blue:       #598aec;
+    --au-black:      #000000;
+    --au-white:      #ffffff;
+    --au-cta-bg:     #ddeaff;
+
+    --au-font-oswald:  'Oswald', sans-serif;
+    --au-font-inter:   'Inter', sans-serif;
+    --au-font-jakarta: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ================================================================
+   Shared Utilities
+   ================================================================ */
+
+/* Section heading — green (used on dark bg) */
+.au-section-heading {
+    font-family: var(--au-font-oswald);
+    font-weight: 500;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.3;
+    color: var(--au-green-text);
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Section heading — dark variant (used on light bg) */
+.au-section-heading--dark {
+    color: var(--au-green-text);
+}
+
+/* Inline SVG icon sizing helper */
+.au-icon {
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+/* ================================================================
+   Buttons
+   ================================================================ */
+.au-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--au-font-inter);
+    font-weight: 800;
+    font-size: 17px;
+    line-height: 1;
+    text-decoration: none;
+    border-radius: 0;
+    padding: 10px 18px;
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+                transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+                box-shadow 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.au-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.au-btn:hover::before,
+.au-btn:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.au-btn:hover,
+.au-btn:focus-visible {
+    color: #ffffff !important;
+}
+
+.au-btn--solid {
+    background-color: var(--au-green);
+    color: var(--au-white);
+}
+
+.au-btn--solid::before {
+    background-color: #000000;
+}
+
+.au-btn--outline {
+    background-color: transparent;
+    color: var(--au-black);
+    border: 1.5px solid var(--au-green);
+    transition: color 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+                transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+                border-color 0.3s ease;
+}
+
+.au-btn--outline::before {
+    background-color: var(--au-green);
+}
+
+.au-btn--outline:hover,
+.au-btn--outline:focus-visible {
+    border-color: var(--au-green);
+}
+
+/* Arrow animations */
+.au-btn svg {
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.au-btn svg path {
+    transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.au-btn:hover svg path {
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+}
+
+.au-btn--solid:hover svg {
+    transform: translate(3px, -3px);
+}
+
+.au-btn--outline:hover svg {
+    transform: translateX(5px);
+}
+
+
+/* ================================================================
+   SECTION 1 — HERO
+   ================================================================ */
+.au-hero {
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    padding-top: 0;
+    padding-bottom: 80px;
+}
+
+.au-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Global Side Spacing Alignment */
+.au-hero,
+.au-about,
+.au-stats,
+.au-gallery,
+.au-how,
+.au-team {
+    padding-left: 80px !important;
+    padding-right: 80px !important;
+}
+
+@media (max-width: 991px) {
+    .au-hero,
+    .au-about,
+    .au-stats,
+    .au-gallery,
+    .au-how,
+    .au-team {
+        padding-left: 40px !important;
+        padding-right: 40px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .au-hero,
+    .au-about,
+    .au-stats,
+    .au-gallery,
+    .au-how,
+    .au-team {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+}
+
+/* Radial gradient blob (right side) */
+.au-hero__blob {
+    position: absolute;
+    left: 684px;
+    top: 114px;
+    width: 965px;
+    height: 884px;
+    background: radial-gradient(
+        circle,
+        rgba(120, 167, 71, 0.7) 0%,
+        rgba(120, 167, 71, 0.5) 50%,
+        rgba(120, 167, 71, 0) 100%
+    );
+    filter: blur(80px);
+    opacity: .4;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@media (max-width: 1440px) {
+    .au-hero__blob {
+        left: 47.5%;
+        width: 67vw;
+        height: 61.4vw;
+        top: 7.9vw;
+    }
+}
+
+@media (max-width: 991px) {
+    .au-hero__blob {
+        left: auto;
+        right: -10%;
+        top: 5%;
+        width: 500px;
+        height: 450px;
+    }
+}
+
+
+.au-hero__text {
+    position: relative;
+    z-index: 1;
+    padding-top: 160px;
+    padding-bottom: 50px;
+}
+
+.au-hero__heading {
+    font-family: var(--au-font-oswald);
+    font-weight: 500;
+    font-size: clamp(28px, 5vw, 64px);
+    line-height: 1.05;
+    color: var(--au-black);
+    text-transform: uppercase;
+    letter-spacing: -.5px;
+    margin-bottom: 24px;
+}
+
+.au-hero__sub {
+    font-family: var(--au-font-inter);
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--au-black);
+    margin-bottom: 32px;
+}
+
+.au-hero__btns {
+    gap: 12px;
+}
+
+/* Dual image panels */
+.au-hero__panels {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 6px;
+    height: 536px;
+    overflow: hidden;
+}
+
+.au-hero__panel {
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.au-hero__panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+}
+.au-hero__panel:hover img {
+    transform: scale(1.03);
+}
+
+.au-hero__panel--left  { flex: 0 0 calc(62% - 3px); }
+.au-hero__panel--right {
+    flex: 0 0 calc(38% - 3px);
+    background-color: var(--au-blue);
+}
+
+
+/* ================================================================
+   SECTION 2 — ABOUT / MISSION
+   ================================================================ */
+.au-about {
+    padding:80px;
+}
+
+.au-about__copy {
+    padding: 0 40px 0 0;
+    max-width: 580px;
+}
+
+.au-about__heading {
+    font-family: var(--au-font-oswald);
+    font-weight: 500;
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 1.1;
+    color: var(--au-green-text);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.au-about__body {
+    font-family: var(--au-font-inter);
+    font-weight: 400;
+    font-size: 18px;
+    color: var(--au-white);
+    text-align: justify;
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+.au-about__img-wrap {
+    width: 100%;
+    overflow: hidden;
+}
+.au-about__img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* ================================================================
+   SECTION 3 — STATS
+   ================================================================ */
+.au-stats {
+    padding: 80px 80px 30px 80px;
+}
+
+.au-stats-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+}
+
+.au-stats__spacer {
+    flex: 0 0 20%;
+    border-left: none !important;
+    padding: 0 !important;
+}
+
+.au-stats__item {
+    flex: 1;
+    padding: 0 20px;
+    border-left: 2px solid var(--au-black);
+}
+
+.au-stats__spacer + .au-stats__item {
+    border-left: none;
+}
+
+.au-stats__num {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--au-font-oswald);
+    font-weight: 500;
+    font-size: clamp(56px, 8vw, 114px);
+    line-height: 1;
+    letter-spacing: -4.56px;
+    color: var(--au-black);
+    text-transform: uppercase;
+}
+
+.au-stats__sup {
+    font-family: var(--au-font-jakarta);
+    font-weight: 500;
+    font-size: clamp(18px, 2.5vw, 37px);
+    letter-spacing: 0;
+    line-height: 1;
+    margin-top: 0.15em;
+}
+
+.au-stats__tilde {
+    font-family: var(--au-font-oswald);
+    font-size: clamp(56px, 8vw, 114px);
+    letter-spacing: -4.56px;
+    line-height: 0.9;
+}
+
+.au-stats__label {
+    font-family: var(--au-font-inter);
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--au-black);
+    text-align: start;
+    line-height: 1.45;
+    margin: 10px 0 0 0;
+}
+
+.au-stats__divider {
+    display: none;
+}
+
+
+/* ================================================================
+   SECTION 4 — GALLERY STRIP
+   ================================================================ */
+.au-gallery {
+    padding: 15px 0 45px;
+}
+
+.au-gallery__card {
+    height: 439px;
+    position: relative;
+    overflow: hidden;
+    background: #e5e5e5;
+}
+.au-gallery__card--muted {
+    background: rgba(217,217,217,.36);
+}
+
+.au-gallery__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .45s ease;
+}
+.au-gallery__card:hover .au-gallery__img {
+    transform: scale(1.04);
+}
+
+.au-gallery__center-logo {
+    max-width: 201px;
+    max-height: 190px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Logo badge overlaid on gallery cards */
+.au-gallery__badge {
+    position: absolute;
+    top: 27px;
+    overflow: hidden;
+}
+.au-gallery__badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+.au-gallery__badge--tl {
+    left: 16px;
+    width: 121px;
+    height: 89px;
+}
+.au-gallery__badge--tr {
+    right: 16px;
+    width: 120px;
+    height: 98px;
+}
+
+
+/* ================================================================
+   SECTION 5 — HOW WE WORK
+   ================================================================ */
+.au-how {
+    padding: 80px 0 80px;
+    min-height: 992px;
+}
+
+/* Card styling with hover effect */
+.au-how__card {
+    padding: 15px 15px 20px;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+}
+
+.au-how__card:hover,
+.au-how__card--active {
+    background-color: var(--au-green);
+}
+
+.au-how__icon {
+    margin-bottom: 15px;
+}
+.au-how__icon img {
+    width: 65px;
+    height: 80px;
+    object-fit: contain;
+    display: block;
+}
+
+.au-how__title {
+    font-family: var(--au-font-oswald);
+    font-weight: 500;
+    font-size: 24px;
+    color: var(--au-white);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.au-how__body {
+    font-family: var(--au-font-inter);
+    font-weight: 400;
+    font-size: 17px;
+    color: var(--au-white);
+    text-align: justify;
+    letter-spacing: -1.19px;
+    line-height: 1.55;
+    margin: 0;
+}
+
+
+/* ================================================================
+   SECTION 6 — OUR TEAM
+   ================================================================ */
+.au-team {
+    padding: 80px 0;
+}
+
+.au-team__card {
+    transition: transform .3s ease;
+}
+
+.au-team__img-wrap {
+    height: 483px;
+    overflow: hidden;
+    background: #f0f0f0;
+}
+.au-team__img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform .45s ease;
+}
+.au-team__card:hover .au-team__img-wrap img {
+    transform: scale(1.04);
+}
+
+.au-team__info {
+    padding-top: 21px;
+}
+
+.au-team__name {
+    font-family: var(--au-font-oswald);
+    font-weight: 400;
+    font-size: 24px;
+    color: var(--au-black);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.au-team__role {
+    font-family: var(--au-font-inter);
+    font-weight: 400;
+    font-size: 20px;
+    color: var(--au-black);
+    margin: 0;
+}
+
+
+/* ================================================================
+   SECTION 7 — OUR CTA "WORK WITH US TODAY"
+   ================================================================ */
+.au-cta {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--au-cta-bg);
+    min-height: 567px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.au-cta__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+.au-cta__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* White radial glow — left side per Figma design */
+.au-cta__glow {
+    position: absolute;
+    left: -71.3px;
+    top: -92.17px;
+    width: 723.67px;
+    height: 723.67px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    filter: blur(402px); /* Matches Figma Layer blur */
+    pointer-events: none;
+    z-index: 1;
+}
+
+.au-cta__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.au-cta__heading {
+    font-family: var(--au-font-oswald);
+    font-weight: 500;
+    font-size: clamp(44px, 7vw, 96px);
+    line-height: 1.04;
+    color: var(--au-black);
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin: 0;
+}
+
+
+/* ================================================================
+   RESPONSIVE — Laptop  (≤1199px)
+   ================================================================ */
+@media (max-width: 1199px) {
+    .au-hero__text      { padding-top: 140px; }
+    .au-hero__panels    { height: 420px; }
+    .au-about           { padding: 80px 40px; }
+    .au-about__copy     { padding: 0 20px 0 0; }
+    .au-gallery__card   { height: 360px; }
+    .au-team__img-wrap  { height: 380px; }
+}
+
+/* ================================================================
+   RESPONSIVE — Tablet  (≤991px)
+   ================================================================ */
+@media (max-width: 991px) {
+    /* Hero panels stack */
+    .au-hero__text            { padding-top: 120px; }
+    .au-hero__panels          { height: auto; flex-direction: column; }
+    .au-hero__panel--left,
+    .au-hero__panel--right    { flex: none; width: 100%; height: 260px; }
+
+    /* About stacks vertically */
+    .au-about                 { padding: 60px 20px; }
+    .au-about__copy           { padding: 0; max-width: 100%; margin-bottom: 30px; }
+
+    /* Stats — stack rows like homepage */
+    .au-stats-row             { flex-wrap: wrap; gap: 40px 20px; }
+    .au-stats__spacer         { display: none !important; }
+    .au-stats__item           { padding: 0 20px; border-left: none; flex: 1 1 calc(33.333% - 20px); min-width: 200px; max-width: none; }
+
+    /* Gallery */
+    .au-gallery__card         { height: 260px; }
+    .au-gallery__center-logo  { max-width: 130px; }
+
+    /* How we work */
+    .au-how                   { min-height: unset; padding: 60px 0; }
+
+    /* Team */
+    .au-team__img-wrap        { height: 340px; }
+
+    /* CTA */
+    .au-cta                   { min-height: 360px; }
+    .au-cta__heading          { font-size: 52px; }
+}
+
+/* ================================================================
+   RESPONSIVE — Mobile  (≤767px)
+   ================================================================ */
+@media (max-width: 767px) {
+    /* Hero */
+    .au-hero__text            { padding-top: 100px; padding-bottom: 32px; }
+    .au-hero__heading         { font-size: clamp(24px, 7vw, 38px); }
+    .au-hero__sub             { font-size: 16px; }
+    .au-hero__panel--left,
+    .au-hero__panel--right    { height: 210px; }
+
+    /* About */
+    .au-about                 { padding: 50px 20px; }
+    .au-about__copy           { padding: 0; }
+    .au-about__heading        { font-size: 30px; }
+    .au-about__body           { font-size: 16px; }
+
+    /* Stats */
+    .au-stats                 { padding-top: 50px; padding-bottom: 50px; }
+    .au-stats-row             { flex-direction: column; gap: 40px; }
+    .au-stats__item           { flex: 0 0 100%; width: 100%; padding: 0; }
+    .au-stats__num            { font-size: clamp(48px, 14vw, 80px); letter-spacing: -2px; }
+    .au-stats__tilde          { font-size: clamp(48px, 14vw, 80px); letter-spacing: -2px; }
+    .au-stats__sup            { font-size: clamp(16px, 4vw, 24px); }
+
+    /* Gallery — single column */
+    .au-gallery__card         { height: 200px; margin-bottom: 8px; }
+    .au-gallery__center-logo  { max-width: 100px; }
+    .au-gallery__badge--tl    { width: 80px; height: 60px; }
+    .au-gallery__badge--tr    { width: 80px; height: 65px; }
+
+    /* How we work */
+    .au-how                   { padding: 50px 0; }
+    .au-how__body             { letter-spacing: -.5px; }
+
+    /* Team */
+    .au-team                  { padding: 50px 0; }
+    .au-team__img-wrap        { height: 280px; }
+    .au-team__name            { font-size: 20px; }
+    .au-team__role            { font-size: 16px; }
+
+    /* CTA */
+    .au-cta                   { min-height: 300px; }
+    .au-cta__heading          { font-size: 38px; letter-spacing: -.5px; }
+    .au-cta__glow             { width: 400px; height: 400px; }
+
+    /* Section headings */
+    .au-section-heading       { font-size: 32px; }
+}
+
+/* ================================================================
+   RESPONSIVE — XS Mobile  (≤480px)
+   ================================================================ */
+@media (max-width: 480px) {
+    .au-hero__heading         { font-size: 22px; }
+    .au-hero__panel--left,
+    .au-hero__panel--right    { height: 180px; }
+    .au-about__heading        { font-size: 26px; }
+    .au-stats__num            { font-size: 48px; letter-spacing: -1.5px; }
+    .au-gallery__card         { height: 170px; }
+    .au-team__img-wrap        { height: 230px; }
+    .au-cta__heading          { font-size: 30px; }
+    .au-section-heading       { font-size: 26px; }
+    .au-btn                   { font-size: 15px; padding: 9px 14px; }
+}

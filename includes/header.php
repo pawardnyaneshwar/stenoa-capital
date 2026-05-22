@@ -22,5 +22,10 @@
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="<?php echo isset($base_path) ? $base_path : ''; ?>assets/css/style.css">
+    <?php if (isset($extra_css)): ?>
+        <?php foreach ($extra_css as $css_file): ?>
+            <link rel="stylesheet" href="<?php echo (isset($base_path) ? $base_path : '') . $css_file; ?>">
+        <?php endforeach; ?>
+    <?php endif; ?>
 </head>
 <body>
