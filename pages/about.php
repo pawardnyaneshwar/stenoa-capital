@@ -16,7 +16,7 @@ include __DIR__ . '/../includes/navbar.php';
     <div class="au-hero__blob" aria-hidden="true"></div>
 
     <!-- Centered heading + CTA -->
-    <div class="au-hero__text">
+    <div class="au-hero__text" data-aos="fade-up">
         <div class="au-container">
             <div class="row justify-content-center">
                 <div class="col-xl-9 col-lg-10 text-center">
@@ -48,11 +48,11 @@ include __DIR__ . '/../includes/navbar.php';
     <!-- Dual image panels -->
     <div class="au-container">
         <div class="au-hero__panels" role="img" aria-label="Hero imagery">
-            <div class="au-hero__panel au-hero__panel--left">
+            <div class="au-hero__panel au-hero__panel--left" data-aos="fade-right" data-aos-delay="200">
                 <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/about-images/hero-left.png"
                      alt="Global trading workspace" loading="lazy">
             </div>
-            <div class="au-hero__panel au-hero__panel--right">
+            <div class="au-hero__panel au-hero__panel--right" data-aos="fade-left" data-aos-delay="400">
                 <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/about-images/hero-right.png"
                      alt="Our team" loading="lazy">
             </div>
@@ -72,7 +72,7 @@ include __DIR__ . '/../includes/navbar.php';
 
             <!-- Left: copy -->
             <div class="col-lg-6 d-flex align-items-center">
-                <div class="au-about__copy">
+                <div class="au-about__copy" data-aos="fade-right">
                     <h2 class="au-about__heading text-uppercase">
                         Our commitment to<br>tailored staffing<br>solutions
                     </h2>
@@ -82,7 +82,7 @@ include __DIR__ . '/../includes/navbar.php';
                         the unique needs of every client. Our mission is to empower businesses
                         to thrive by delivering the right people at the right time.
                     </p>
-                    <a href="#contact" class="au-btn au-btn--solid mt-2">
+                    <a href="#contact" class="au-btn btn-contact-us mt-2">
                         Contact Us
                         <svg class="au-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" width="22" height="22" aria-hidden="true">
                             <path d="M15.6363 5.13623C15.7688 5.13631 15.8961 5.18902 15.9898 5.28271L22.3531 11.647C22.4469 11.7407 22.4996 11.8679 22.4996 12.0005C22.4995 12.133 22.4468 12.2603 22.3531 12.354L15.9898 18.7173C15.8961 18.811 15.7688 18.8637 15.6363 18.8638C15.5037 18.8638 15.3766 18.8111 15.2828 18.7173L13.8678 17.3032C13.6729 17.108 13.6728 16.7913 13.8678 16.5962L16.9644 13.5005H1.9996C1.72365 13.5004 1.49981 13.2764 1.4996 13.0005V11.0005C1.49959 10.8679 1.5524 10.7407 1.64608 10.647C1.73985 10.5532 1.86699 10.5005 1.9996 10.5005H16.9644L13.8678 7.40381C13.6729 7.20858 13.6728 6.89194 13.8678 6.69678L15.2828 5.28271L15.359 5.22021C15.4405 5.16596 15.537 5.13623 15.6363 5.13623Z" fill="white" stroke="white" stroke-linejoin="round"/>
@@ -93,7 +93,7 @@ include __DIR__ . '/../includes/navbar.php';
 
             <!-- Right: photo -->
             <div class="col-lg-6">
-                <div class="au-about__img-wrap">
+                <div class="au-about__img-wrap" data-aos="fade-left">
                     <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/about-images/about-portrait.png"
                          alt="Staffing solutions" loading="lazy">
                 </div>
@@ -109,16 +109,16 @@ include __DIR__ . '/../includes/navbar.php';
      SECTION 3 — STATS COUNTER
      40%+ · ~270 · 100+
      ============================================================ -->
-<section class="au-stats bg-white">
+<section class="au-stats bg-white stats-section">
     <div class="au-container">
-        <div class="au-stats-row">
+        <div class="au-stats-row" data-aos="fade-up">
             <!-- Spacer to push content to the right, exactly like the homepage -->
             <div class="au-stats__spacer d-none d-lg-block"></div>
 
             <!-- Stat 1 -->
             <div class="au-stats__item">
                 <div class="au-stats__num">
-                    40<span class="au-stats__sup">%+</span>
+                    <span data-target="40">40</span><span class="au-stats__sup">%+</span>
                 </div>
                 <p class="au-stats__label">Team members who hold an advanced degree</p>
             </div>
@@ -126,7 +126,7 @@ include __DIR__ . '/../includes/navbar.php';
             <!-- Stat 2 -->
             <div class="au-stats__item">
                 <div class="au-stats__num">
-                    <span class="au-stats__tilde">~</span>270
+                    <span class="au-stats__tilde">~</span><span data-target="270">270</span>
                 </div>
                 <p class="au-stats__label">
                     PhDs across ~60 fields of study, from aeronautics and atmospheric
@@ -137,7 +137,7 @@ include __DIR__ . '/../includes/navbar.php';
             <!-- Stat 3 -->
             <div class="au-stats__item">
                 <div class="au-stats__num">
-                    100<span class="au-stats__sup">+</span>
+                    <span data-target="100">100</span><span class="au-stats__sup">+</span>
                 </div>
                 <p class="au-stats__label">Countries represented</p>
             </div>
@@ -157,7 +157,7 @@ include __DIR__ . '/../includes/navbar.php';
         <div class="row g-3">
 
             <!-- Card 1 — has top-left logo badge -->
-            <div class="col-md-4 col-12">
+            <div class="col-md-4 col-12" data-aos="fade-up" data-aos-delay="0">
                 <div class="au-gallery__card">
                     <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/about-images/gallery-1.png"
                          alt="Gallery photo 1" loading="lazy" class="au-gallery__img">
@@ -169,7 +169,7 @@ include __DIR__ . '/../includes/navbar.php';
             </div>
 
             <!-- Card 2 — muted/translucent, centered logo -->
-            <div class="col-md-4 col-12">
+            <div class="col-md-4 col-12" data-aos="fade-up" data-aos-delay="150">
                 <div class="au-gallery__card au-gallery__card--muted d-flex align-items-center justify-content-center">
                     <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/about-images/gallery-center-logo.png"
                          alt="Partner logo" loading="lazy" class="au-gallery__center-logo">
@@ -177,7 +177,7 @@ include __DIR__ . '/../includes/navbar.php';
             </div>
 
             <!-- Card 3 — has top-right logo badge -->
-            <div class="col-md-4 col-12">
+            <div class="col-md-4 col-12" data-aos="fade-up" data-aos-delay="300">
                 <div class="au-gallery__card">
                     <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/about-images/gallery-3.png"
                          alt="Gallery photo 3" loading="lazy" class="au-gallery__img">
@@ -202,9 +202,9 @@ include __DIR__ . '/../includes/navbar.php';
     <div class="au-container">
 
         <!-- Heading -->
-        <div class="row mb-5">
-            <div class="col-12 text-center">
-                <h2 class="au-section-heading">How We Work</h2>
+        <div class="row mb-2">
+            <div class="col-12">
+                <h2 class="au-section-heading" data-aos="fade-up">How We Work</h2>
             </div>
         </div>
 
@@ -212,7 +212,7 @@ include __DIR__ . '/../includes/navbar.php';
         <div class="row g-4 g-xxl-5 mb-4 mb-lg-5 justify-content-center">
 
             <!-- DISCOVER — green card -->
-            <div class="col-lg-4 col-md-6">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
                 <div class="au-how__card au-how__card h-100">
                     <div class="au-how__icon">
                         <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/about-images/icon-discover.png"
@@ -229,7 +229,7 @@ include __DIR__ . '/../includes/navbar.php';
             </div>
 
             <!-- CREATE -->
-            <div class="col-lg-4 col-md-6">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
                 <div class="au-how__card h-100">
                     <div class="au-how__icon">
                         <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/about-images/icon-create.png"
@@ -246,7 +246,7 @@ include __DIR__ . '/../includes/navbar.php';
             </div>
 
             <!-- DELIVER -->
-            <div class="col-lg-4 col-md-6">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
                 <div class="au-how__card h-100">
                     <div class="au-how__icon">
                         <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/about-images/icon-deliver.png"
@@ -266,7 +266,7 @@ include __DIR__ . '/../includes/navbar.php';
         <!-- Row 2: OPTIMISE · IMPACT (left-aligned) -->
         <div class="row g-4 g-xxl-5 justify-content-start">
 
-            <div class="col-lg-4 col-md-6">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
                 <div class="au-how__card h-100">
                     <div class="au-how__icon">
                         <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/about-images/icon-optimise.png"
@@ -281,7 +281,7 @@ include __DIR__ . '/../includes/navbar.php';
                 </div>
             </div>
 
-            <div class="col-lg-4 col-md-6">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
                 <div class="au-how__card h-100">
                     <div class="au-how__icon">
                         <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/about-images/icon-impact.png"
@@ -309,14 +309,14 @@ include __DIR__ . '/../includes/navbar.php';
 
         <div class="row mb-4 mb-lg-5">
             <div class="col-12">
-                <h2 class="au-section-heading au-section-heading--dark">Our Team</h2>
+                <h2 class="au-section-heading au-section-heading--dark" data-aos="fade-up">Our Team</h2>
             </div>
         </div>
 
         <div class="row g-4">
 
             <!-- Member 1 -->
-            <div class="col-lg-4 col-md-6">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
                 <article class="au-team__card">
                     <div class="au-team__img-wrap">
                         <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/about-images/team-member-1.png"
@@ -330,7 +330,7 @@ include __DIR__ . '/../includes/navbar.php';
             </div>
 
             <!-- Member 2 -->
-            <div class="col-lg-4 col-md-6">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
                 <article class="au-team__card">
                     <div class="au-team__img-wrap">
                         <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/about-images/team-member-2.png"
@@ -344,7 +344,7 @@ include __DIR__ . '/../includes/navbar.php';
             </div>
 
             <!-- Member 3 -->
-            <div class="col-lg-4 col-md-6">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
                 <article class="au-team__card">
                     <div class="au-team__img-wrap">
                         <img src="<?php echo isset($base_path) ? $base_path : ''; ?>assets/about-images/team-member-3.png"
@@ -375,11 +375,11 @@ include __DIR__ . '/../includes/navbar.php';
     <!-- Soft radial glow (left side) -->
     <div class="au-cta__glow" aria-hidden="true"></div>
 
-    <div class="container au-cta__inner">
+    <div class="au-container au-cta__inner">
         <div class="row align-items-center">
             <div class="col-xl-5 col-lg-6 col-md-8">
-                <h2 class="au-cta__heading">Work with us today</h2>
-                <a href="#contact" class="au-btn au-btn--solid mt-4 mt-lg-5">
+                <h2 class="au-cta__heading" data-aos="fade-right">Work with<br> us today</h2>
+                <a href="#contact" class="au-btn au-btn--solid mt-4 mt-lg-5" data-aos="fade-up" data-aos-delay="200">
                     Start a project
                     <svg class="au-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" width="22" height="22" aria-hidden="true">
                         <path d="M15.6363 5.13623C15.7688 5.13631 15.8961 5.18902 15.9898 5.28271L22.3531 11.647C22.4469 11.7407 22.4996 11.8679 22.4996 12.0005C22.4995 12.133 22.4468 12.2603 22.3531 12.354L15.9898 18.7173C15.8961 18.811 15.7688 18.8637 15.6363 18.8638C15.5037 18.8638 15.3766 18.8111 15.2828 18.7173L13.8678 17.3032C13.6729 17.108 13.6728 16.7913 13.8678 16.5962L16.9644 13.5005H1.9996C1.72365 13.5004 1.49981 13.2764 1.4996 13.0005V11.0005C1.49959 10.8679 1.5524 10.7407 1.64608 10.647C1.73985 10.5532 1.86699 10.5005 1.9996 10.5005H16.9644L13.8678 7.40381C13.6729 7.20858 13.6728 6.89194 13.8678 6.69678L15.2828 5.28271L15.359 5.22021C15.4405 5.16596 15.537 5.13623 15.6363 5.13623Z" fill="white" stroke="white" stroke-linejoin="round"/>

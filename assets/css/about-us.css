@@ -29,6 +29,7 @@
     font-weight: 500;
     font-size: clamp(36px, 5vw, 64px);
     line-height: 1.3;
+    text-align: center;
     color: var(--au-green-text);
     text-transform: uppercase;
     margin: 0;
@@ -98,9 +99,39 @@
     background-color: var(--au-green);
     color: var(--au-white);
 }
+.btn-contact-us{
+display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #78A747;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    padding: 10px 16px;
+    text-decoration: none;
+    white-space: nowrap;
+    width: 158px;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.4s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.btn-contact-us::before {
+    background-color: #000000;
+}
+
+.btn-contact-us:hover svg {
+    transform: translateX(5px);
+}
 
 .au-btn--solid::before {
     background-color: #000000;
+}
+.au-btn--solid:hover svg {
+    transform: translateX(5px);
 }
 
 .au-btn--outline {
@@ -135,9 +166,7 @@
     stroke: #ffffff !important;
 }
 
-.au-btn--solid:hover svg {
-    transform: translate(3px, -3px);
-}
+
 
 .au-btn--outline:hover svg {
     transform: translateX(5px);
@@ -167,9 +196,10 @@
 .au-stats,
 .au-gallery,
 .au-how,
-.au-team {
-    padding-left: 80px !important;
-    padding-right: 80px !important;
+.au-team,
+.au-cta {
+    padding-left: 50px !important;
+    padding-right: 50px !important;
 }
 
 @media (max-width: 991px) {
@@ -178,7 +208,8 @@
     .au-stats,
     .au-gallery,
     .au-how,
-    .au-team {
+    .au-team,
+    .au-cta {
         padding-left: 40px !important;
         padding-right: 40px !important;
     }
@@ -190,7 +221,8 @@
     .au-stats,
     .au-gallery,
     .au-how,
-    .au-team {
+    .au-team,
+    .au-cta {
         padding-left: 20px !important;
         padding-right: 20px !important;
     }
@@ -301,7 +333,7 @@
    SECTION 2 — ABOUT / MISSION
    ================================================================ */
 .au-about {
-    padding:80px;
+    padding: 80px 50px;
 }
 
 .au-about__copy {
@@ -344,7 +376,7 @@
    SECTION 3 — STATS
    ================================================================ */
 .au-stats {
-    padding: 80px 80px 30px 80px;
+    padding: 80px 50px 30px 50px;
 }
 
 .au-stats-row {
@@ -372,12 +404,12 @@
 
 .au-stats__num {
     display: flex;
-    justify-content: center;
     align-items: center;
     font-family: var(--au-font-oswald);
     font-weight: 500;
     font-size: clamp(56px, 8vw, 114px);
     line-height: 1;
+    gap:7px;
     letter-spacing: -4.56px;
     color: var(--au-black);
     text-transform: uppercase;
@@ -389,7 +421,7 @@
     font-size: clamp(18px, 2.5vw, 37px);
     letter-spacing: 0;
     line-height: 1;
-    margin-top: 0.15em;
+    margin-top: -1.5em;
 }
 
 .au-stats__tilde {
@@ -651,10 +683,10 @@
     .au-hero__text            { padding-top: 120px; }
     .au-hero__panels          { height: auto; flex-direction: column; }
     .au-hero__panel--left,
-    .au-hero__panel--right    { flex: none; width: 100%; height: 260px; }
+    .au-hero__panel--right    { flex: none; width: 100%; height: 360px; }
 
     /* About stacks vertically */
-    .au-about                 { padding: 60px 20px; }
+    .au-about                 { padding: 45px 20px; }
     .au-about__copy           { padding: 0; max-width: 100%; margin-bottom: 30px; }
 
     /* Stats — stack rows like homepage */
@@ -664,7 +696,7 @@
 
     /* Gallery */
     .au-gallery__card         { height: 260px; }
-    .au-gallery__center-logo  { max-width: 130px; }
+   
 
     /* How we work */
     .au-how                   { min-height: unset; padding: 60px 0; }
@@ -681,21 +713,24 @@
    RESPONSIVE — Mobile  (≤767px)
    ================================================================ */
 @media (max-width: 767px) {
+    .au-hero {
+        padding-bottom: 45px;
+    }
     /* Hero */
     .au-hero__text            { padding-top: 100px; padding-bottom: 32px; }
     .au-hero__heading         { font-size: clamp(24px, 7vw, 38px); }
-    .au-hero__sub             { font-size: 16px; }
+    .au-hero__sub             { font-size: 16px; margin-bottom: 20px; }
     .au-hero__panel--left,
-    .au-hero__panel--right    { height: 210px; }
+    .au-hero__panel--right    { height: 360px; }
 
     /* About */
-    .au-about                 { padding: 50px 20px; }
+    .au-about                 { padding: 45px 20px; }
     .au-about__copy           { padding: 0; }
-    .au-about__heading        { font-size: 30px; }
-    .au-about__body           { font-size: 16px; }
+    .au-about__heading        { font-size: 32px; }
+    .au-about__body           { font-size: 16px; margin-bottom: 15px;}
 
     /* Stats */
-    .au-stats                 { padding-top: 50px; padding-bottom: 50px; }
+    .au-stats                 { padding-top: 45px; padding-bottom: 45px; }
     .au-stats-row             { flex-direction: column; gap: 40px; }
     .au-stats__item           { flex: 0 0 100%; width: 100%; padding: 0; }
     .au-stats__num            { font-size: clamp(48px, 14vw, 80px); letter-spacing: -2px; }
@@ -703,42 +738,37 @@
     .au-stats__sup            { font-size: clamp(16px, 4vw, 24px); }
 
     /* Gallery — single column */
-    .au-gallery__card         { height: 200px; margin-bottom: 8px; }
-    .au-gallery__center-logo  { max-width: 100px; }
+    .au-gallery__card         { height: 260px; margin-bottom: 8px; }
+    .au-gallery__center-logo  { max-width: 130px; }
     .au-gallery__badge--tl    { width: 80px; height: 60px; }
     .au-gallery__badge--tr    { width: 80px; height: 65px; }
 
     /* How we work */
-    .au-how                   { padding: 50px 0; }
+    .au-how                   { padding: 45px 0; }
     .au-how__body             { letter-spacing: -.5px; }
 
     /* Team */
-    .au-team                  { padding: 50px 0; }
+    .au-team                  { padding: 45px 0; }
     .au-team__img-wrap        { height: 280px; }
     .au-team__name            { font-size: 20px; }
     .au-team__role            { font-size: 16px; }
 
     /* CTA */
     .au-cta                   { min-height: 300px; }
-    .au-cta__heading          { font-size: 38px; letter-spacing: -.5px; }
+    .au-cta__heading          { font-size: 44px; line-height: 55px;}
     .au-cta__glow             { width: 400px; height: 400px; }
 
     /* Section headings */
-    .au-section-heading       { font-size: 32px; }
+    .au-section-heading       { font-size: 32px; text-align: start; }
 }
 
 /* ================================================================
    RESPONSIVE — XS Mobile  (≤480px)
    ================================================================ */
 @media (max-width: 480px) {
-    .au-hero__heading         { font-size: 22px; }
     .au-hero__panel--left,
-    .au-hero__panel--right    { height: 180px; }
-    .au-about__heading        { font-size: 26px; }
+    .au-hero__panel--right    { height: 360px; }
     .au-stats__num            { font-size: 48px; letter-spacing: -1.5px; }
-    .au-gallery__card         { height: 170px; }
     .au-team__img-wrap        { height: 230px; }
-    .au-cta__heading          { font-size: 30px; }
-    .au-section-heading       { font-size: 26px; }
     .au-btn                   { font-size: 15px; padding: 9px 14px; }
 }

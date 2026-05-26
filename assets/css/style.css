@@ -18,7 +18,7 @@ body {
 .site-navbar {
     background-color: #000 !important;
     height: auto;
-    padding: 0 80px;
+    padding: 0 50px;
     transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -67,7 +67,7 @@ body {
     background: #78A747;
     color: #fff;
     font-family: 'Inter', sans-serif;
-    font-weight: 500;
+    font-weight: 800;
     font-size: 17px;
     padding: 10px 16px;
     text-decoration: none;
@@ -110,7 +110,7 @@ body {
 .hero-content {
     position: absolute;
     top: 363px;
-    left: 80px;
+    left: 50px;
     width: 486px;
     color: #fff;
     display: flex;
@@ -161,7 +161,7 @@ body {
     letter-spacing: -0.45px;
     text-transform: uppercase;
     color: #fff;
-    padding-right: 80px;
+    padding-right: 50px;
 }
 
 @keyframes ticker-scroll {
@@ -185,7 +185,7 @@ body {
     margin: 0 auto;
     display: flex;
     align-items: center;
-    padding: 0 80px;
+    padding: 0 50px;
     gap: 60px;
 }
 
@@ -231,7 +231,7 @@ body {
     background: #78A747;
     color: #fff;
     font-family: 'Inter', sans-serif;
-    font-weight: 500;
+    font-weight: 800;
     font-size: 17px;
     padding: 10px 16px;
     text-decoration: none;
@@ -273,7 +273,7 @@ body {
 .whatwedo-inner {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 83px 80px 60px;
+    padding: 83px 50px 60px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -321,7 +321,7 @@ body {
     background: #78A747;
     color: #fff;
     font-family: 'Inter', sans-serif;
-    font-weight: 500;
+    font-weight: 800;
     font-size: 17px;
     padding: 10px 16px;
     text-decoration: none;
@@ -348,7 +348,6 @@ body {
 .service-card {
     position: relative;
     width: calc(33.333% - 9px);
-    max-width: 434px;
     height: 391px;
     overflow: hidden;
     flex-shrink: 0;
@@ -400,7 +399,7 @@ body {
 .stats-inner {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 100px 80px 50px;
+    padding: 100px 50px 50px;
     position: relative;
 }
 
@@ -509,7 +508,7 @@ body {
    ============================================================ */
 .careers-section {
     width: 100%;
-    padding: 80px 80px;
+    padding: 80px 50px;
     background: #fff;
 }
 
@@ -574,7 +573,7 @@ body {
     background: #78A747;
     color: #fff;
     font-family: 'Inter', sans-serif;
-    font-weight: 500;
+    font-weight: 800;
     font-size: 17px;
     padding: 10px 16px;
     text-decoration: none;
@@ -594,7 +593,7 @@ body {
     background: transparent;
     color: #000;
     font-family: 'Inter', sans-serif;
-    font-weight: 500;
+    font-weight: 800;
     font-size: 17px;
     padding: 10px 16px;
     text-decoration: none;
@@ -639,7 +638,7 @@ body {
 .footer-inner {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 0 80px;
+    padding: 0 50px;
     display: flex;
     align-items: flex-start;
     flex-wrap: wrap;
@@ -677,7 +676,7 @@ body {
     background: #78A747;
     color: #fff;
     font-family: 'Inter', sans-serif;
-    font-weight: 500;
+    font-weight: 800;
     font-size: 17px;
     padding: 10px 16px;
     text-decoration: none;
@@ -695,7 +694,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 15px;
-    min-width: 120px;
+    min-width: 200px;
 }
 
 .footer-col-title {
@@ -756,7 +755,6 @@ body {
 
 .footer-links-wrapper {
     display: flex;
-    gap: 80px;
     margin-left: auto;
 }
 
@@ -867,7 +865,8 @@ body {
 
 .btn-professionals svg path {
     stroke: currentColor;
-    transition: stroke 0.3s ease;
+    fill: currentColor;
+    transition: fill 0.3s ease, stroke 0.3s ease;
 }
 
 .btn-professionals:hover svg {
@@ -931,7 +930,7 @@ body {
 .footer-divider {
     max-width: 1440px;
     margin: 15px auto 0;
-    padding: 0 80px;
+    padding: 0 50px;
 }
 
 .footer-divider::after {
@@ -945,7 +944,7 @@ body {
 .footer-bottom {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 18px 80px 30px;
+    padding: 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -999,29 +998,29 @@ body {
    RESPONSIVE
    ============================================================ */
 @media (max-width: 1200px) {
-    .site-navbar { padding: 0 80px; }
-    .hero-content { left: 80px; }
+    .site-navbar { padding: 0 50px; }
+    .hero-content { left: 50px; }
     .about-section .container-fluid { flex-direction: column; }
     .about-content { padding: 60px 0 30px; width: 100%; align-items: center; text-align: center; }
     .about-desc { text-align: center; }
     .about-img-wrap { padding: 0 0 60px; justify-content: center; width: 100%; }
     .about-img-wrap img { width: 100%; max-width: 600px; height: auto; }
-    .whatwedo-inner { padding: 83px 80px 60px; }
-    .stats-inner { padding: 80px 80px 40px; }
-    .careers-section { padding: 80px 80px; }
+    .whatwedo-inner { padding: 83px 50px 60px; }
+    .stats-inner { padding: 80px 50px 40px; }
+    .careers-section { padding: 80px 50px; }
     .stats-numbers-row { flex-wrap: wrap; gap: 40px 20px; }
     .desktop-spacer { display: none !important; }
     .stat-item { padding: 0 20px; border-left: none; flex: 1 1 calc(33.333% - 20px); min-width: 200px; }
-    .footer-inner { padding: 0 80px; }
-    .footer-divider { padding: 0 80px; }
-    .footer-bottom { padding: 18px 80px 30px; }
+    .footer-inner { padding: 0 50px; }
+    .footer-divider { padding: 0 50px; }
+    .footer-bottom { padding: 20px }
 }
 
 @media (max-width: 991px) {
     .btn-explore {
         margin-bottom: 50px;
     }
-    .site-navbar { height: auto; min-height: 70px; padding: 10px 20px; }
+    .site-navbar { height: auto;  padding: 10px 20px; }
     .hero-section { display: flex; align-items: center; justify-content: center; height: auto; min-height: 500px; padding-bottom: 0; }
     .hero-content { position: relative; top: auto; left: auto; width: 100%; padding: 40px 20px; text-align: center; align-items: center; }
     .hero-title { font-size: 36px; }
@@ -1052,17 +1051,25 @@ body {
     .footer-links-wrapper { margin: 0 auto; gap: 40px; }
     .footer-links-col { text-align: left; }
     .footer-divider { padding: 0 20px; }
-    .footer-bottom { padding: 18px 20px 30px; justify-content: center; flex-direction: column; }
+    .footer-bottom { padding: 20px; justify-content: center; flex-direction: column; }
     .footer-img-col { display: none; }
 }
 
 @media (max-width: 767px) {
+    .footer-tagline {
+        text-align: start;
+    }
+        .footer-brand-col {
+        align-items: flex-start;
+        margin: 0 auto;
+        width: 100%;
+    }
     .navbar-cta {
     padding-top:15px;
 }
 
     .site-footer {
-        padding: 45px 20px;
+        padding: 45px 20px 0px;
     }
     .about-section .container-fluid{
         gap:35px;
@@ -1079,7 +1086,7 @@ body {
     .stats-heading { font-size: 28px; }
     .careers-title { font-size: 28px; }
     .footer-inner { flex-direction: column; align-items: center; }
-    .footer-links-wrapper { flex-direction: column; align-items: flex-start; gap: 30px; width: 100%; max-width: 290px; margin: 0 auto; }
+    .footer-links-wrapper { flex-direction: column; align-items: flex-start; gap: 30px; width: 100%; max-width: 100%; margin: 0 auto; }
     .footer-legal-links { flex-wrap: wrap; gap: 16px; justify-content: center; }
     .careers-btns { flex-direction: column; width: 100%; }
     .btn-students, .btn-professionals { width: 100%; max-width: 320px; }
@@ -1102,7 +1109,7 @@ body {
 .contact-section {
     background-color: #fff;
     color: #000;
-    padding: 160px 80px 80px;
+    padding: 160px 50px 80px;
     min-height: 100vh;
 }
 
@@ -1262,6 +1269,7 @@ body {
 
 .btn-contact-submit-new {
     background-color: #78a747;
+    color: #ffffff;
     border: none;
     display: inline-flex;
     align-items: center;
@@ -1279,8 +1287,8 @@ body {
 }
 
 .btn-contact-submit-new .btn-text {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
     font-size: 17px;
     color: #fff;
     transition: color 0.4s cubic-bezier(0.25, 1, 0.5, 1);
@@ -1293,7 +1301,9 @@ body {
 }
 
 .btn-contact-submit-new svg path {
-    stroke: #fff;
+    stroke: currentColor;
+    fill: currentColor;
+    transition: fill 0.3s ease, stroke 0.3s ease;
 }
 
 .btn-contact-submit-new::before {
@@ -1417,3 +1427,74 @@ body {
         margin: 0 auto;
     }
 }
+
+/* ============================================================
+   GLOBAL HOMEPAGE SECTION SPACING
+   ============================================================ */
+.site-navbar,
+.hero-section,
+.about-section,
+.whatwedo-section,
+.stats-section,
+.careers-section,
+.site-footer {
+    padding-left: 50px !important;
+    padding-right: 50px !important;
+}
+
+.hero-inner,
+.about-section .container-fluid,
+.whatwedo-inner,
+.stats-inner,
+.careers-inner,
+.footer-inner,
+.footer-divider,
+.footer-bottom {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.hero-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    height: 100%;
+    position: relative;
+}
+
+@media (min-width: 992px) {
+    .hero-content {
+        left: 0 !important;
+    }
+}
+
+@media (max-width: 991px) {
+    .site-navbar,
+    .hero-section,
+    .about-section,
+    .whatwedo-section,
+    .stats-section,
+    .careers-section,
+    .site-footer {
+        padding-left: 40px !important;
+        padding-right: 40px !important;
+    }
+    .hero-content {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .site-navbar,
+    .hero-section,
+    .about-section,
+    .whatwedo-section,
+    .stats-section,
+    .careers-section,
+    .site-footer {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+}
+
+
